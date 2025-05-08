@@ -25,36 +25,27 @@ Custom Host Pipelines should be installed in their own dedicated environment and
 
 A single or a multi environment custom host Pipeline strategies are valid based on the size, shape, adoption and maker maturity in an organisation. The table below the advantages and disadvantages of each.
 
+**Single Environment**
 | Advantages | Disadvantages | 
 |--------------|-------------|
-|adv |dis | 
-|adv |dis | 
-|adv |dis | 
-|adv |dis | 
-|adv |dis | 
+| All Pipelines in a single place, so easy to find all solution files| Can be a significant overhead for large organisations| 
+| Simple automation or platform features can automatically create Pipelines in the single environment| Multiple extensions in the the same environment could be cumbersome to maintain and monitor| 
+| Centralised security and access to pipelines| Lack of visibility and control for parts of the organisation that may want it without further customisations| 
+| All extending of Pipelines in a single environment|| 
+| Less administration for managing and maintaining new and existing pipelines||
 
-| Manual Trigger – List flows in Environment| Identifies this is a manual trigger and the flow action|Button->List flows in Environment, Compose| Poorly formatted, include actions automatically in the name that aren't relevant to the whole flow|
 
-<Inset table>
-Single Environment
-All Pipelines in a single place, so easy to find all solution files.
-Simple automation or platform features can automatically create Pipelines in the single environment
-Centralised security and access to pipelines
-All extending of Pipelines in a single environment
-Less administration for managing and maintaining new and existing pipelines
-Disadvantages
-Can be a significant overhead for large organisations
-Multiple extensions in the the same environment could be cumbersome to maintain and monitor
-Lack of visibility and control for parts of the organisation that may want it without further customisations
 
-Multi Environment
-Federated responsibilities to different parts of the organisation, empowering each department/BU.
-More visibility for delegated admins
-More control for delegated admins
-Easier to manage and maintain extensions per pipeline and business area.
-Disadvantages
-Multiple environments to provision and govern
-Requires buy-in from different departments/BUs to own the responsibility for the environments and Pipelines
+
+**Multi Environment**
+
+| Advantages | Disadvantages | 
+|--------------|-------------|
+| Federated responsibilities to different parts of the organisation, empowering each department/BU.| Multiple environments to provision and govern| 
+| More visibility for delegated admins| Requires buy-in from different departments/BUs to own the responsibility for the environments and Pipelines| 
+| More control for delegated admins| | 
+| Easier to manage and maintain extensions per pipeline and business area|| 
+
 
 # Creation of Pipelines
 Depending on the size of your organisation, whether you allow citizen developers/Makers or not, you may want to choose how pipelines are created.
@@ -89,6 +80,7 @@ This cannot be achieved today through configuration of the platform, but can be 
 When adding environments to the Deployment Configuration App, matching the name column to the name of the Environment is generally the best practice. If you have chosen a single environment for the custom host, for an organisation spanning dozens or more environments, may want to add a suffix or prefix to an Environment Name. E.g.
 
 <insert screenshots>
+
 * HR - Internal HR Developer Environment 
 * D365 Sales Developer Environment - SALES 
 
