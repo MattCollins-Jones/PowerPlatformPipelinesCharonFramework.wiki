@@ -139,9 +139,15 @@ It could be configured at a flow level to check the solution name and a switch s
 
 # Best environment and Pipeline strategy per Org size
 <Create the below as a table with bits filled in>
+
+![image](https://github.com/user-attachments/assets/46c6d32a-399c-4834-93c8-abf1e6f5a324)
+
 Small organisations - Dev and Prod or Dev, Test and Prod - Default Pipelines
+
 Medium organisations - Dev, Test and Prod, potentially multiple sets of environments - Custom Host pipelines with a single Pipeline host for extending and adding in additional source control or approvals.
+
 Large organisations - Dev, Test, UAT, Pre-prod, SIT, Prod, potentially multiple sets of environments governed centrally or federated governance models - Custom host Pipelines, multiple environments, automatic provisioning and sharing of pipelines. 
+
 Enterprise organisations - Dev, Test, UAT, Pre-prod, SIT, Prod, potentially multiple sets of environments governed centrally or federated governance models - Custom host Pipelines, multiple environments, automatic provisioning and sharing of pipelines. 
 
 
