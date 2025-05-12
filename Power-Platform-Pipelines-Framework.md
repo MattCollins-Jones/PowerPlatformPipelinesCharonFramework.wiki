@@ -51,7 +51,10 @@ A single or a multi environment custom host Pipeline strategies are valid based 
 Depending on the size of your organisation, whether you allow citizen developers/Makers or not, you may want to choose how pipelines are created.
 
 ## Anyone creates pipelines
-Using the default pipeline or configuring the option for a default custom host <link to setting>, Makers who navigate to the deployment tab the solution explorer will have the ability to create a pipeline for them to deploy through.
+Using the default pipeline or configuring the option for a [default custom host](https://learn.microsoft.com/en-gb/power-platform/alm/set-a-default-pipelines-host), Makers who navigate to the deployment tab the solution explorer will have the ability to create a pipeline for them to deploy through.
+
+<img src="https://github.com/user-attachments/assets/daaad845-6c76-4835-b09c-5ad333b7d1e9" width="65%" height="65%">
+
 
 This option offers the easiest solution to makers, giving them instant access to a pipeline. This is good for small organisations or organisations who trust their makers but don’t have the administrative team to automate or manually create and maintain pipelines.
 
@@ -84,6 +87,14 @@ When adding environments to the Deployment Configuration App, matching the name 
 * HR - Internal HR Developer Environment 
 * D365 Sales Developer Environment - SALES 
 
+<img src="https://github.com/user-attachments/assets/b52a1e67-94f1-4c30-8870-f0b284bac9f4" width="40%" height="40%">
+
+<img src="https://github.com/user-attachments/assets/75731baf-85fc-47e4-8d65-c277a03aabd0" width="40%" height="40%">
+
+
+
+
+
 Naming of a pipeline should follow either the Environment name, which may indicate what the solution or application is being deployed, “D365 Sales” for example or it can be named after the application/solution and or business area deploying like “HR - Holiday Application”. The latter is for the more advanced, shared custom host with delegated deployments outlined in this section <insert link to section in delegated deployment>. For environments with either single solution or single business area, with no custom process for delegated deployment, a single pipeline named after the environment or solution will suffice.
 
 Creating the pipeline stages for the pipeline should follow a simple convention. If the environment name contains the type of environment it is like UAT/Test/Pre-Prod etc, then that should indicate the deployment order. If it doesn’t consider prefixing this:
@@ -91,6 +102,10 @@ Creating the pipeline stages for the pipeline should follow a simple convention.
 * UAT HR App
 * Pre-Prod HR App
 * Prod HR App
+
+<img src="https://github.com/user-attachments/assets/76a0fba2-b15e-4bdb-b8d7-2de5220a91b5" width="65%" height="65%">
+
+
 
 Prefixing makes it easier, especially with longer environment names, than a suffix, to instantly see what the environment is.
 
@@ -100,6 +115,7 @@ Also a numerical naming convention could increase the readability of the environ
 2. Contosso Coffee UK
 3. Contosso Coffee Global
 
+<img src="https://github.com/user-attachments/assets/eb21c9b6-fdaf-41a6-a5f1-350a4beb0a48" width="65%" height="65%">
 
 
 # Delegated Deployment
@@ -138,9 +154,10 @@ It could be configured at a flow level to check the solution name and a switch s
 
 
 # Best environment and Pipeline strategy per Org size
-<Create the below as a table with bits filled in>
 
-![image](https://github.com/user-attachments/assets/46c6d32a-399c-4834-93c8-abf1e6f5a324)
+<img src="https://github.com/user-attachments/assets/46c6d32a-399c-4834-93c8-abf1e6f5a324" width="65%" height="65%">
+
+
 
 Small organisations - Dev and Prod or Dev, Test and Prod - Default Pipelines
 
