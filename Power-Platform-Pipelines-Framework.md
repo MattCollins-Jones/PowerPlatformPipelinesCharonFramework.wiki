@@ -74,6 +74,8 @@ It also helps restrict the creation of multiple pipelines for the same environme
 ## Environment Groups
 For multi environment strategies, aligning these to Environment Groups is a great method to ensure simplicity in pipeline setup. A single custom host per Environment Group, automatic creation of pipelines in those group for those environments, makes this configuration easy to maintain.
 
+Microsoft recently released a preview feature that allows administrators to automatically give permissions to users and environments to a specific pipeline in a specific pipeline host. For organisations that maybe use features like developer environment and environment routing, where they could make apps and want to deploy to a shared test and/or prod that is predefined, this feature is really useful. This feature is called [https://learn.microsoft.com/en-us/power-platform/alm/default-deployment-pipeline-rule-for-environment-groups](Default Pipeline Host) and one requirement is that the users need to have access to the host environment. An Entra security group is the best way to achieve this, connecting it to a either the default team or a team that contains the "Deployment Pipeline User" security role. This lowers the administration burden of ensuring people have access to the right pipeline and the enabling pipelines day 1.
+
 ## Restricting of pipelines
 Default host (personal pipelines) are switched on by default for organisations. This is part of Microsoft's “ALM for all” strategy where they insist that pipelines offer better features, rather than the manual process. This is true, however some organisations may wish to restrict this feature or disable it, and instead create a different strategy around ALM.
 
@@ -150,7 +152,15 @@ This approach would be the easiest to manage and maintain the extensions if ther
 
 It could be configured at a flow level to check the solution name and a switch statement to create a custom process or delegate to deploy per solution/app/area. But if more solutions are created per business area, flows and details may need to be tweaked to accommodate this. Configuring this at a Pipeline level, means multiple flows, one per pipeline, but potentially easier to manage, maintain and update should the need arise.
 
+#Delegated Deployment Architectural Pattern for Connections with oAuth
 
+Using a delegated deployment with a stage owner, the main issue is that the deployment type does not support oAuth connectors. While some connectors support Service Principle as a connection type, like Dataverse, not all do, like SharePoint (natively), Outlook, MS Teams etc. When deploying solutions with these connections/connectors, Stage Owner deployments are not available, so a Service Principal deployment is needed. SPN deployments require additional licenses to own flows if the flow runs in the context of a Power Platform app and not a D365 App.
+
+To resolve this issue, it is possible to configure a Stage Owner deployment with oAuth connectors, but it requires connections to be created in the target environments by the Stage Owner ahead of a deployment and a Cloud Flow that re-writes connections during the deployment.
+
+![image](https://github.com/user-attachments/assets/863baf48-0e59-4a30-b597-536600f98507)
+
+When a deployment is triggered, where a connection or a connection reference is created/updated or an environment variable is populated, a JSON object called "Deployment JSON Settings" is created for the deployment in the pipeline. This can be found during the deployment, re-written, updated and used to deploy a solution with different settings and connections.
 
 
 # Best environment and Pipeline strategy per Org size
