@@ -1,7 +1,9 @@
 # Introduction
-Power Platform Pipelines is a built-in feature that allows for Application Lifecycle Management (ALM) in the Power Platform/D365. This best practices guide will define how organisations can use Power Platform Pipelines in organisations of any size. This is not a how-to guide for using Power Platform Pipelines, more the strategy for implementation that enables use of Pipelines.
+Power Platform Pipelines is a built-in feature that allows for Application Lifecycle Management (ALM) in the Power Platform/D365. This best practices guide will define how organisations can use Power Platform Pipelines in organisations of any size. This is not a how-to guide for using Power Platform Pipelines, more the strategy for implementation that enables use of Pipelines. 
 
 There are multiple ALM methods available to Makers and Developers, each with advantages and disadvantages and whereas Power Platform Pipelines offer a great set of features, it’s important that any ALM methodology for projects or even entire organisations, be thoughtfully considered and implemented in line with those specific requirements.
+
+"ALM isn’t a one-size-fits-all space, and we have designed Pipelines with that core principle at the forefront. Pipelines is a solution that has the power to work for everyone" - Microsoft
 
 
 # Types of Power Platform Pipelines
@@ -13,7 +15,10 @@ There are two types of Power Platform Pipelines, each with their own advantages 
 | Deploy to 4 or more environments | Yes | Can be extended through Pipeline deployment app but not through solution UI|
 | Delegated Deployments | Yes | No |
 | Approvals | Yes | No |
-| 
+| Additional Source Control | Extendable to GitHub, GIT Integration or other available Source Control repositories | GIT Integration |
+| Storage requirement | 1GB per Custom Host and then storage on top of that | 0GB |
+|Requires Managed Environments | Yes | Yes |
+
 
 
 Whereas there is a clear advantage and more flexibility in Custom Host Pipelines, there are organisations where Default Host Pipelines would be the best option. Although not impossible to switch from Default Host to Custom later in development or applications lifetime, deploying all solutions through Pipelines from the start, is a better strategy,
