@@ -7,7 +7,14 @@ There are multiple ALM methods available to Makers and Developers, each with adv
 # Types of Power Platform Pipelines
 There are two types of Power Platform Pipelines, each with their own advantages and disadvantages. Below is a table comparing them.
 
-<Insert Table of features>
+| Feature | Custom Host| Default Host | 
+|--------------|-------------|-------------|
+| Deploy to 3 environments | Yes| Yes|
+| Deploy to 4 or more environments | Yes | Can be extended through Pipeline deployment app but not through solution UI|
+| Delegated Deployments | Yes | No |
+| Approvals | Yes | No |
+| 
+
 
 Whereas there is a clear advantage and more flexibility in Custom Host Pipelines, there are organisations where Default Host Pipelines would be the best option. Although not impossible to switch from Default Host to Custom later in development or applications lifetime, deploying all solutions through Pipelines from the start, is a better strategy,
 
@@ -152,7 +159,7 @@ This approach would be the easiest to manage and maintain the extensions if ther
 
 It could be configured at a flow level to check the solution name and a switch statement to create a custom process or delegate to deploy per solution/app/area. But if more solutions are created per business area, flows and details may need to be tweaked to accommodate this. Configuring this at a Pipeline level, means multiple flows, one per pipeline, but potentially easier to manage, maintain and update should the need arise.
 
-#Delegated Deployment Architectural Pattern for Connections with oAuth
+## Delegated Deployment Architectural Pattern for Connections with oAuth
 
 Using a delegated deployment with a stage owner, the main issue is that the deployment type does not support oAuth connectors. While some connectors support Service Principle as a connection type, like Dataverse, not all do, like SharePoint (natively), Outlook, MS Teams etc. When deploying solutions with these connections/connectors, Stage Owner deployments are not available, so a Service Principal deployment is needed. SPN deployments require additional licenses to own flows if the flow runs in the context of a Power Platform app and not a D365 App.
 
@@ -160,7 +167,19 @@ To resolve this issue, it is possible to configure a Stage Owner deployment with
 
 ![image](https://github.com/user-attachments/assets/863baf48-0e59-4a30-b597-536600f98507)
 
-When a deployment is triggered, where a connection or a connection reference is created/updated or an environment variable is populated, a JSON object called "Deployment JSON Settings" is created for the deployment in the pipeline. This can be found during the deployment, re-written, updated and used to deploy a solution with different settings and connections.
+When a deployment is triggered, where a connection is created/updated or an environment variable is populated, a JSON object called "Deployment JSON Settings" is created for the deployment in the pipeline. This can be found during the deployment, re-written, updated and used to deploy a solution with different settings and connections. The steps to do this at a high level are:
+
+1. Create a solution with all the connections for all oAuth connectors required and deploy it into all target environments with the user who will be the stage owner. Doing this manually is fine and easiest. Note down all the connection ID's from each environment.
+2. Setup delegated deployments with the Stage Owner.
+3. Create a flow for approving the deployment.
+4. Extend the flow to take the connections in the Deployment Settings JSON and change the connections ID's to be the ID's of the Stage owner in the environment the solution is deploying into.
+5. Update the Deployment Settings JSON before approving the deployment.
+
+![image](https://github.com/user-attachments/assets/d42ceee0-a730-4393-9c3a-87e89fa75dfd)
+
+
+This is the only current solution to this limitation. Full details of how to create this flow can be found [here](https://www.mattcollinsjones.co.uk/single-post/change-connections-during-deployments-power-platform-pipelines) and a template to can be found [here](https://github.com/MattCollins-Jones/CloudFlowTemplates/releases/download/Flows/PowerPlatformPipelinesFlows_1_0_0_0.zip).
+
 
 
 # Best environment and Pipeline strategy per Org size
