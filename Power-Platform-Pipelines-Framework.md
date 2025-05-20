@@ -11,8 +11,8 @@ There are two types of Power Platform Pipelines, each with their own advantages 
 
 | Feature | Custom Host| Default Host | 
 |--------------|-------------|-------------|
-| Deploy to 3 environments | Yes| Yes|
-| Deploy to 4 or more environments | Yes | Can be extended through Pipeline deployment app but not through solution UI|
+| Deploy to 2 environments | Yes| Yes|
+| Deploy to 3 or more environments | Yes | Can be extended through Pipeline deployment app but not through solution UI|
 | Delegated Deployments | Yes | No |
 | Approvals | Yes | No |
 | Additional Source Control | Extendable to GitHub, GIT Integration or other available Source Control repositories | GIT Integration |
@@ -86,7 +86,7 @@ It also helps restrict the creation of multiple pipelines for the same environme
 ## Environment Groups
 For multi environment strategies, aligning these to Environment Groups is a great method to ensure simplicity in pipeline setup. A single custom host per Environment Group, automatic creation of pipelines in those group for those environments, makes this configuration easy to maintain.
 
-Microsoft recently released a preview feature that allows administrators to automatically give permissions to users and environments to a specific pipeline in a specific pipeline host. For organisations that maybe use features like developer environment and environment routing, where they could make apps and want to deploy to a shared test and/or prod that is predefined, this feature is really useful. This feature is called [https://learn.microsoft.com/en-us/power-platform/alm/default-deployment-pipeline-rule-for-environment-groups](Default Pipeline Host) and one requirement is that the users need to have access to the host environment. An Entra security group is the best way to achieve this, connecting it to a either the default team or a team that contains the "Deployment Pipeline User" security role. This lowers the administration burden of ensuring people have access to the right pipeline and the enabling pipelines day 1.
+Microsoft recently released a preview feature that allows administrators to automatically give permissions to users and environments to a specific pipeline in a specific pipeline host. For organisations that maybe use features like developer environment and environment routing, where they could make apps and want to deploy to a shared test and/or prod that is predefined, this feature is really useful. This feature is called [Default Pipeline Host](https://learn.microsoft.com/en-us/power-platform/alm/default-deployment-pipeline-rule-for-environment-groups) and one requirement is that the users need to have access to the host environment. An Entra security group is the best way to achieve this, connecting it to a either the default team or a team that contains the "Deployment Pipeline User" security role. This lowers the administration burden of ensuring people have access to the right pipeline and the enabling pipelines day 1.
 
 ## Restricting of pipelines
 Default host (personal pipelines) are switched on by default for organisations. This is part of Microsoft's “ALM for all” strategy where they insist that pipelines offer better features, rather than the manual process. This is true, however some organisations may wish to restrict this feature or disable it, and instead create a different strategy around ALM.
