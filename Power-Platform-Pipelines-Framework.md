@@ -145,10 +145,11 @@ Power Platform Pipelines offer delegated deployments for solutions. Solutions ca
 
 Comparing both Stage Owner deployments and Service Principal deployments, is important to understand which is most appropriate for your pipelines.
 
-* Stage Owner deployments have disadvantages:
+Stage Owner deployments have disadvantages:
 * All solution artefacts are owned by a single owner, so if it’s an User Account, and not a Service Account, when they leave the organisation, all connections and apps need to be updated.
 * A cloud flow needs to be setup using the Stage Owners connection, with an approval step, to approve the deployment, as well as the user updating the record in the deployment app. If you want to change the user, both of these things need to be updated by the new users.
-* If the user, is for whatever reason, is unable to authenticate within a conditional access window for MFA, connections may start to fail. Flows and Pipelines would need to be updated to redeploy with new connections, which should be done because of the advantages of pipelines instead of manual deployments.
+* Does not support apps or flows with oAuth connections
+
 
 SPN deployments have disadvantages:
 * Flows owned by an SPN, not in the context of a Dynamics 365 application, require a Power Automate Process license, to remain compliant with the current licenses guide.
@@ -185,7 +186,7 @@ When a deployment is triggered, where a connection is created/updated or an envi
 
 This is the only current solution to this limitation. Full details of how to create this flow can be found [here](https://www.mattcollinsjones.co.uk/single-post/change-connections-during-deployments-power-platform-pipelines) and a template to can be found [here](https://github.com/MattCollins-Jones/CloudFlowTemplates/releases/download/Flows/PowerPlatformPipelinesFlows_1_0_0_0.zip).
 
-
+The above solution also works for deployments with Service Principals, where a specific connection is to be used. In this scenario, the other pre-requisite is to ensure the SPN has the connections shared in the target environments, but the rest of the solution is still required.
 
 # Best environment and Pipeline strategy per Org size
 
@@ -193,13 +194,14 @@ This is the only current solution to this limitation. Full details of how to cre
 
 
 
-Small organisations - Dev and Prod or Dev, Test and Prod - Default Pipelines
+**Small organisations** - Organisations where you have Dev and Prod, or Dev, Test and Prod, and no extra customisation needs, Default Pipelines are a good option. The lack of additional storage required and the easy setup, makes this a good option for small organisations. Automatic creation of pipelines is likely not needed and if customisation is required, a single pipeline host should suffice in most situations.
 
-Medium organisations - Dev, Test and Prod, potentially multiple sets of environments - Custom Host pipelines with a single Pipeline host for extending and adding in additional source control or approvals.
+**Medium organisations** - Organisations that need 3 or more environments, potentially with some level of customisation like delegated deployments, custom host pipelines are ideal in these situations. Single and multi custom hosts with manual creation would most likely suffice, automatic creation would be best but might not add the most value depending on the size and frequency of new environment requests and organisations. Default host pipelines could be used, but moving from small to medium, delegated deployments should be a requirement.
 
-Large organisations - Dev, Test, UAT, Pre-prod, SIT, Prod, potentially multiple sets of environments governed centrally or federated governance models - Custom host Pipelines, multiple environments, automatic provisioning and sharing of pipelines. 
 
-Enterprise organisations - Dev, Test, UAT, Pre-prod, SIT, Prod, potentially multiple sets of environments governed centrally or federated governance models - Custom host Pipelines, multiple environments, automatic provisioning and sharing of pipelines. 
+**Large organisations** - Large organisations will most likely require delegated deployments, may work in a federated responsibility model therefore require more control or visibility, and may need better source control that just solution files exported. GIT integration via Azure DevOps natively or via a Cloud Flow to GitHub or other source control repos, is going to be required for mission critical applications. Single or multi custom host environment, depending on the responsibility model in place and in single host, manual creation of pipelines would be acceptable, but automatic creation would be ideal. 
+
+**Enterprise organisations** - All of the considerations for large organisations, however I would strongly recommend automating the creation of Pipelines for all environment and app requests. Furthermore, delegated deployments might want to be created and maintained by a centralised IT team, depending on size and criticality of an app. Ensuring connections never fail and being able to track changes in solutions for mission critical apps, will be key to success. These organisations may also cater to a large citizen developer/maker population, so ensuring access to pipelines day 1 of a project start, is better for everyone.
 
 
 
