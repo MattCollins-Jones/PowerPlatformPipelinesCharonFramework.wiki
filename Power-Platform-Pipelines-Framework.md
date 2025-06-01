@@ -25,7 +25,7 @@ Whereas there is a clear advantage and more flexibility in Custom Host Pipelines
 
 Default Host Pipelines are ideal in the following use cases:
 
-* Organisations that have limit database capacity for creating a dedicated environment for Pipelines
+* Organisations that have limited database capacity for creating a dedicated environment for Pipelines
 * Organisations that do not require additional customisations for deployments like approvals or additional source control
 * Organisations that have 1 or 2 target environments
 * Organisations where there is a small number of environments, both for development and test/production
