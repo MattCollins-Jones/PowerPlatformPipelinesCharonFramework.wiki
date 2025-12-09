@@ -2,7 +2,7 @@
 
 A gap in Pipelines currently is the inability to deploy flows with oAuth connectors via delegated deployments with Stage Owner configured. To work around this issue, my delegated deployment pattern detailed [here](https://github.com/MattCollins-Jones/PowerPlatformPipelinesCharonFramework/wiki/Power-Platform-Pipelines-Framework#delegated-deployment-architectural-pattern-for-connections-with-oauth) can be used by organisations. This architectural pattern can be scaled up by organisations but does require effort to setup and configure. 
 
-To make this easier to configure and to maintain, I've created an application built on top of the Power Platform Pipelines application. This solution can be installed in your custom host pipeline environment and can be used to manage and maintain connections across multiple pipelines and environments.
+To make this easier to configure and to maintain, I've created an application built on top of the Power Platform Pipelines application. This solution can be installed in your custom host pipeline environment and can be used to manage and maintain connections across multiple pipelines and environments. A flow will handle all the changes to connections per pipeline and per environment, without additional configuration each time.
 
 # Installation
 
@@ -25,7 +25,9 @@ This is an unmanaged solution as it's got components of a managed solution and i
 The solution contains 1 Model-driven Application, 2 Flows and 3 tables (1 from the Pipelines solutions and 2 custom tables). Users can open the Model-driven application called "Pipeline Connections".
 
 The first table is the Pipelines Connections table. This is where users can store the connections to be used by the pipelines per pipeline/environment. 
-The second table is Power Platform Connectors, which is a list of all connectors in the Power Platform. 
+The second table is Power Platform Connectors, which is a list of all connectors in the Power Platform. The third table is from the Power Platform Pipelines solution, for deployment stages. 
+
+There is a flow that will name Power Platform Connections and one that handles the connection remapping per pipeline/environment (deployment stage).
 
 # Pre-configuration of the solution
 The Power Platform Connectors table needs to be populated before you can use it. You can also configure this for new connectors. I have exported a list of over 1000 connectors from the Power Platform, you can find that list here:
@@ -50,9 +52,9 @@ Monitor the import. When complete, you should have a mostly complete list of con
 ## Configure the Flow
 If you have installed the solution with the Service Account you want to deploy your solutions with, then the connections should be set. However, if you want to configure a different account to be the Service Account (Stage Owner) for delegated deployments, you need to go into the flow and update the connections for the approval steps. There are 3 throughout the flow.
 
-Unbound Action - Approve Deployment No Change
-Unbound Action - Approve Deployment No Change to Env Vars
-Perform an unbound action - Approve Deployment
+* Unbound Action - Approve Deployment No Change
+* Unbound Action - Approve Deployment No Change to Env Vars
+* Perform an unbound action - Approve Deployment
 
 Go into each of the above actions and update the connection reference. Replace it with either a new connection reference with the Stage Owners (Service Account) connection.
 
@@ -60,12 +62,19 @@ Go into each of the above actions and update the connection reference. Replace i
 
 <img width="475" height="449" alt="image" src="https://github.com/user-attachments/assets/d4cbea71-d87d-46e0-8c4a-b32465666858" />
 
+Once this connection is set, the flow will take care of the connections based on what is in the app.
+
+## Multiple Service Accounts
+If you want to have different service accounts for different pipelines or environments in a pipeline, you will need to adjust the flow. This can either be done by extending the flow to your needs or duplicating the flow and using Trigger Conditions.
 
 # Using the application
 
 Open the application and navigate to Pipeline Connections. Click on "+ New" to add a new record.
 
 <img width="1894" height="689" alt="image" src="https://github.com/user-attachments/assets/baac498c-edef-4514-8b5c-39af981e378e" />
+
+<img width="793" height="386" alt="image" src="https://github.com/user-attachments/assets/74fc95a1-f7c9-40ed-8fd7-c61b52e0f689" />
+
 
 **Fill in the Columns:**
 * Power Platform Connector - This is a lookup with a list of the connector 
