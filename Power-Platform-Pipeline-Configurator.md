@@ -30,6 +30,9 @@ The second table is Power Platform Connectors, which is a list of all connectors
 # Pre-configuration of the solution
 The Power Platform Connectors table needs to be populated before you can use it. You can also configure this for new connectors. I have exported a list of over 1000 connectors from the Power Platform, you can find that list here:
 
+[PowerPlatformConnectors.xlsx](https://github.com/user-attachments/files/24061490/PowerPlatformConnectors.xlsx)
+
+
 Simply Navigate to the Power Platform Connectors table and choose the ellipsis (3 dots) and choose "Import from Excel". 
 
 <img width="535" height="312" alt="image" src="https://github.com/user-attachments/assets/377dc064-cb55-4fa6-8c37-1ad5e6613f6a" />
@@ -45,7 +48,17 @@ On the next screen, as your environment will be blank, just choose "Finish Impor
 Monitor the import. When complete, you should have a mostly complete list of connectors, but if there are any missing, you will need to find the logical name of a connector in the Power Platform and a friendly name. 
 
 ## Configure the Flow
-If you have installed the solution with the Service Account you want to deploy your solutions with, then the connections should be set. However, if you want to configure a different account to be the Service Account (Stage Owner) for delegated deployments, you need to go into the flow and update the connections for the approval steps. There are multiple throughout the flow.
+If you have installed the solution with the Service Account you want to deploy your solutions with, then the connections should be set. However, if you want to configure a different account to be the Service Account (Stage Owner) for delegated deployments, you need to go into the flow and update the connections for the approval steps. There are 3 throughout the flow.
+
+Unbound Action - Approve Deployment No Change
+Unbound Action - Approve Deployment No Change to Env Vars
+Perform an unbound action - Approve Deployment
+
+Go into each of the above actions and update the connection reference. Replace it with either a new connection reference with the Stage Owners (Service Account) connection.
+
+<img width="485" height="473" alt="image" src="https://github.com/user-attachments/assets/73f4f4f1-e181-4af3-9a50-c001be249779" />
+
+<img width="475" height="449" alt="image" src="https://github.com/user-attachments/assets/d4cbea71-d87d-46e0-8c4a-b32465666858" />
 
 
 # Using the application
